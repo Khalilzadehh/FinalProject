@@ -1,0 +1,247 @@
+/* === Основной Header === */
+header {
+  background-color: #171d25;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  font-family: "Motiva Sans", Sans-serif;
+  flex-wrap: wrap;
+  padding: 10px 0;
+}
+
+header .steam-img {
+  cursor: pointer;
+  width: 176px;
+  height: 44px;
+}
+
+header nav .container {
+  display: flex;
+  width: 70%;
+  margin: 0 auto;
+  height: 60px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header nav .container ul {
+  display: flex;
+  gap: 20px;
+  font-size: 18px;
+  list-style: none;
+}
+
+header nav .container ul li a {
+  color: rgb(219, 218, 218);
+  text-decoration: none;
+  transition: 0.5s;
+}
+
+header nav .container ul li a:hover {
+  color: white;
+}
+
+header nav .container .shop {
+  color: #54a5d4;
+  border-bottom: 2px solid #54a5d4;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.install-btn {
+  height: 28px;
+  background-color: #353333cc;
+  color: white;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.install-btn:hover {
+  background-color: #4b4848cc;
+}
+
+.right-section {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.login-btn,
+.register-btn {
+  background-color: #171a21;
+  color: #c7d5e0;
+  border: 1px solid #66c0f4;
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.login-btn:hover,
+.register-btn:hover {
+  background-color: #66c0f4;
+  color: #fff;
+  box-shadow: 0 0 8px rgba(102, 192, 244, 0.7);
+}
+
+.header-icons {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-left: 30px;
+}
+
+.header-icons svg {
+  font-size: 22px;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.header-icons svg:hover {
+  color: #66c0f4;
+}
+
+.basket-count {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background-color: red;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  cursor: pointer;
+}
+
+/* === RESPONSIVE === */
+
+/* Планшеты до 992px */
+@media (max-width: 992px) {
+  header nav .container {
+    flex-direction: column;
+    height: auto;
+    gap: 10px;
+    justify-content: space-between;
+  }
+
+  header nav .container ul {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .right-section {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .header-icons {
+    justify-content: center;
+    margin-top: 10px;
+    margin-right: 10px !important;
+    text-align: center;
+  }
+}
+
+/* Планшеты до 768px */
+@media (max-width: 768px) {
+  header nav .container img.steam-img {
+    width: 140px;
+    height: auto;
+  }
+
+  header nav .container ul li a {
+    font-size: 15px;
+  }
+
+  .install-btn,
+  .login-btn,
+  .register-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .header-icons {
+    gap: 10px;
+  }
+}
+
+/* Мобильные до 480px */
+@media (max-width: 480px) {
+  header nav .container img.steam-img {
+    width: 120px;
+  }
+
+  header nav .container ul li a {
+    font-size: 14px;
+  }
+
+  .install-btn,
+  .login-btn,
+  .register-btn {
+    font-size: 13px;
+    padding: 5px 8px;
+  }
+
+  .header-icons svg {
+    font-size: 18px;
+  }
+
+  .right-section {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .navbar {
+    width: 100%;
+  }
+}
+
+/* Очень маленькие экраны до 360px */
+@media (max-width: 360px) {
+  header nav .container ul li a {
+    font-size: 12px;
+  }
+
+  header nav .container img.steam-img {
+    width: 100px;
+  }
+
+  .install-btn,
+  .login-btn,
+  .register-btn {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+}

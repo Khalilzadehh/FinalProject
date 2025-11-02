@@ -1,0 +1,193 @@
+/* Общие стили */
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #171a21;
+  background-image: radial-gradient(circle at 20% 20%, #1b2838 0%, #0a141e 100%);
+  font-family: "Motiva Sans", Arial, sans-serif;
+  color: #c7d5e0;
+  min-height: 100vh;
+}
+
+.steam-layout {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px 20px;
+}
+
+.steam-panel {
+  width: 90%;
+  max-width: 1200px;
+  background: linear-gradient(145deg, #1c2a3a, #16202d);
+  border: 1px solid rgba(102, 192, 244, 0.2);
+  border-radius: 8px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+  padding: 40px;
+}
+
+.steam-title {
+  font-size: 2.4rem;
+  color: #66c0f4;
+  text-shadow: 0 0 10px rgba(102, 192, 244, 0.5);
+  margin-bottom: 35px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.basket-empty {
+  font-size: 1.3rem;
+  text-align: center;
+  color: #a5b3c1;
+  margin-top: 40px;
+}
+
+.wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 25px;
+}
+
+.wishlist-card {
+  background: linear-gradient(180deg, #1b2838 0%, #0f1923 100%);
+  border: 1px solid rgba(102, 192, 244, 0.15);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s;
+  cursor: pointer;
+}
+.wishlist-card:hover {
+  transform: translateY(-6px);
+  border-color: #66c0f4;
+  box-shadow: 0 10px 25px rgba(102, 192, 244, 0.15);
+}
+
+.wishlist-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-bottom: 1px solid rgba(102, 192, 244, 0.15);
+}
+
+.wishlist-info {
+  padding: 15px;
+}
+.wishlist-info h3 {
+  font-size: 1.1rem;
+  color: #ffffff;
+  margin: 0 0 10px 0;
+  transition: color 0.2s;
+}
+.wishlist-card:hover h3 {
+  color: #66c0f4;
+}
+
+.price-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: #c94a4a;
+  font-size: 0.9rem;
+}
+.new-price {
+  color: #a4d007;
+  font-weight: bold;
+  font-size: 1rem;
+}
+.discount-label {
+  background: #4c6b22;
+  color: #a4d007;
+  padding: 3px 6px;
+  border-radius: 3px;
+  font-size: 0.75rem;
+}
+
+.bottom-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+.button-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.wishlist-date {
+  color: #7b8a97;
+  font-size: 0.8rem;
+}
+
+/* Кнопки */
+.buy-btn,
+.remove-btn {
+  font-family: "Motiva Sans", Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  min-width: 110px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  user-select: none;
+  height: 44px;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.buy-btn {
+  background: linear-gradient(90deg, #0a6b0a 0%, #138813 100%);
+  color: #fff;
+  box-shadow: 0 4px 8px rgba(18, 102, 18, 0.5);
+}
+.buy-btn:hover {
+  background: linear-gradient(90deg, #138813 0%, #0a6b0a 100%);
+  box-shadow: 0 6px 12px rgba(18, 102, 18, 0.7);
+}
+
+.remove-btn {
+  background: linear-gradient(90deg, #b12222 0%, #d93a3a 100%);
+  color: #fff;
+  box-shadow: 0 4px 8px rgba(185, 34, 34, 0.5);
+}
+.remove-btn:hover {
+  background: linear-gradient(90deg, #d93a3a 0%, #b12222 100%);
+  box-shadow: 0 6px 12px rgba(185, 34, 34, 0.7);
+}
+
+/* Адаптив */
+@media (max-width: 600px) {
+  .bottom-section {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .button-group {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .buy-btn,
+  .remove-btn {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .remove-btn {
+    width: 100%;
+    padding: 10px;
+  }
+}

@@ -1,0 +1,71 @@
+.payment-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: radial-gradient(circle at top, #1b2838 0%, #0b0d10 100%);
+  color: #fff;
+  font-family: "Motiva Sans", sans-serif;
+}
+
+.payment-card {
+  background-color: #171a21;
+  padding: 30px 40px;
+  border-radius: 16px;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+  width: 350px;
+  text-align: center;
+}
+
+.payment-card h2 {
+  color: #66c0f4;
+  margin-bottom: 20px;
+}
+
+.payment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.payment-form label {
+  text-align: left;
+  font-size: 14px;
+}
+
+.payment-form input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  margin-top: 5px;
+  background-color: #2a475e;
+  color: white;
+}
+
+.pay-btn {
+  background-color: #66c0f4;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  color: #0b0d10;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.pay-btn:hover {
+  background-color: #00b4ff;
+}
+
+.payment-error-text {
+  color: #ff4444;
+  font-size: 13px;
+}
+
+.payment-error {
+  color: white;
+  text-align: center;
+  margin-top: 50px;
+}

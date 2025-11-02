@@ -1,0 +1,141 @@
+body {
+  font-family: 'Orbitron', sans-serif;
+  background: #0f172a;
+  margin: 0;
+  color: white;
+}
+
+.admin-panel {
+  padding: 30px;
+}
+
+.admin-panel h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #0ee;
+  margin-bottom: 30px;
+}
+
+.admin-section {
+  margin-bottom: 50px;
+}
+
+/* Add Product Section */
+.add-product input,
+.add-product textarea {
+  width: 100%;
+  margin: 6px 0;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  font-size: 14px;
+}
+
+.add-product textarea { resize: vertical; }
+
+.add-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  background: #2563eb;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.add-btn:hover { background: #1d4ed8; }
+
+/* Products */
+.products-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.product-card.game-card {
+  background: #1e293b;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 10px #0ee;
+  transition: 0.3s;
+}
+
+.product-card.game-card:hover { box-shadow: 0 0 25px #0ee; }
+
+.game-image img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.product-info {
+  padding: 12px;
+  text-align: left;
+}
+
+.product-info h3 { margin: 0; font-size: 1.3rem; }
+.product-info .price { font-weight: bold; color: #10b981; }
+.product-info .discount { color: #facc15; font-weight: bold; }
+.product-info .description { margin: 5px 0 10px 0; font-size: 0.9rem; color: #cbd5e1; }
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions button {
+  flex: 1;
+  padding: 6px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  color: white;
+  transition: 0.3s;
+}
+
+.edit-btn { background: #16a34a; }
+.edit-btn:hover { background: #15803d; }
+
+.delete-btn { background: #dc2626; }
+.delete-btn:hover { background: #b91c1c; }
+
+.save-btn { background: #2563eb; }
+.save-btn:hover { background: #1d4ed8; }
+
+.cancel-btn { background: #6b7280; }
+.cancel-btn:hover { background: #4b5563; }
+
+/* Users */
+.users-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.user-card {
+  background: #1e293b;
+  padding: 12px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.3s;
+}
+.user-card:hover { box-shadow: 0 0 15px #0ee; }
+
+.user-card input {
+  margin: 4px;
+  padding: 6px;
+  border-radius: 6px;
+  border: none;
+}
+
+@media (max-width: 768px) {
+  .products-list { grid-template-columns: 1fr; }
+  .actions { flex-direction: column; }
+  .actions button { margin: 3px 0; }
+}
