@@ -88,7 +88,8 @@ const UnoSec = () => {
 
   const getYoutubeId = (url) => {
     if (!url) return null;
-    if (url.includes("youtu.be/")) return url.split("youtu.be/")[1].split("?")[0];
+    if (url.includes("youtu.be/"))
+      return url.split("youtu.be/")[1].split("?")[0];
     if (url.includes("v=")) return url.split("v=")[1].split("&")[0];
     return null;
   };
@@ -158,10 +159,11 @@ const UnoSec = () => {
               <div className="image-container">
                 {showVideo && youtubeId ? (
                   <iframe
-                    src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1`}
+                    src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&disablekb=1`}
                     title={game.title}
                     className="game-video"
                     allow="autoplay; encrypted-media"
+                    style={{ pointerEvents: "none" }}
                   ></iframe>
                 ) : (
                   <img

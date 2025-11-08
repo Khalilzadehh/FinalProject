@@ -14,6 +14,7 @@ import Profile from "./assets/Components/Profile/Profile";
 import AdminPanel from "./assets/Components/AdminPanel/AdminPanel";
 import Library from "./assets/Components/Library/Library";
 import Payment from "./assets/Components/Payment/Payment";
+import Community from "./assets/Components/Comunity/Comunity";
 
 function App() {
   return (
@@ -37,6 +38,7 @@ function App() {
         <Route path="/admin" element={<AdminPanel />} />
         <Route path="/library" element={<Library />} />
         <Route path="/payment" element={<Payment />} />
+        <Route path="/community" element={<Community />} />
       </Routes>
       <Footer />
     </Router>

@@ -245,3 +245,9 @@ header nav .container .shop {
     padding: 4px 6px;
   }
 }
+
+header nav .container ul li a.active {
+  color: #54a5d4;
+  border-bottom: 2px solid #54a5d4;
+}
+

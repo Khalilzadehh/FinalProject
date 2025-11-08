@@ -1,11 +1,12 @@
 import React from "react";
 import "./header.css";
 import { FaHeart, FaShoppingBasket, FaDownload } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 
 const Header = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const basketCount = useSelector((state) => state.basket.items.length);
 
   const goHome = () => navigate("/");
@@ -29,26 +30,51 @@ const Header = () => {
               src="https://store.akamai.steamstatic.com/public/shared/images/header/logo_steam.svg?t=962016"
               alt="Steam Logo"
             />
+
             <ul>
-              <li>
-                <a className="shop" href="#">
-                  Shop
-                </a>
-              </li>
               <li>
                 <a
                   href="#"
                   onClick={(e) => {
                     e.preventDefault();
-                    console.log(window.localStorage.getItem("library"));
+                    goHome();
+                  }}
+                  className={
+                    location.pathname === "/" ? "active" : ""
+                  }
+                >
+                  Shop
+                </a>
+              </li>
+
+              <li>
+                <a
+                  href="#"
+                  onClick={(e) => {
+                    e.preventDefault();
                     window.location.pathname = "/library";
                   }}
+                  className={
+                    location.pathname === "/library" ? "active" : ""
+                  }
                 >
                   Library
                 </a>
               </li>
+
               <li>
-                <a href="#">Community</a>
+                <a
+                  href="#"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate("/community");
+                  }}
+                  className={
+                    location.pathname === "/community" ? "active" : ""
+                  }
+                >
+                  Community
+                </a>
               </li>
             </ul>
 

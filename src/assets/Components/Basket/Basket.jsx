@@ -14,7 +14,6 @@ const Basket = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  // Пример сохраненного промокода (можно генерировать через AdminPanel)
   const savedPromoCode = localStorage.getItem("promoCode") || "FREE100";
 
   useEffect(() => {
@@ -45,13 +44,9 @@ const Basket = () => {
     fetchProducts();
   }, []);
 
-  const handleContinueShopping = () => {
-    navigate("/");
-  };
+  const handleContinueShopping = () => navigate("/");
 
-  const goToDetail = (id) => {
-    navigate(`/detail/${id}`);
-  };
+  const goToDetail = (id) => navigate(`/detail/${id}`);
 
   const handleApplyPromo = () => {
     if (!promoCode) return alert("Введите промокод");
@@ -59,7 +54,6 @@ const Basket = () => {
       setDiscountApplied(true);
       alert("✅ Promo code applied! 100% discount.");
     } else {
-      setDiscountApplied(false);
       alert("❌ Invalid promo code");
     }
   };
@@ -82,9 +76,22 @@ const Basket = () => {
     }
   };
 
-  // Считаем итоговую цену
+  const handleBuyNow = (game) => {
+    const library = JSON.parse(localStorage.getItem("library")) || [];
+    const alreadyAdded = library.find((item) => item.id === game.id);
+
+    if (alreadyAdded) {
+      alert("⚠️ This game is already in your Library!");
+    } else {
+      const updatedLibrary = [...library, game];
+      localStorage.setItem("library", JSON.stringify(updatedLibrary));
+      alert("🎮 Game Added To Your Library!");
+      navigate("/library");
+    }
+  };
+
   const discountedPrice = basket.reduce((sum, item) => {
-    if (discountApplied) return 0; // 100% скидка по промокоду
+    if (discountApplied) return 0;
     if (item.discount) return sum + item.price * (1 - item.discount / 100);
     return sum + item.price;
   }, 0);
@@ -99,16 +106,16 @@ const Basket = () => {
   return (
     <div className="popup">
       <div className="popup-header">
-        <h2 className="popup-title">🎮 Your Game Basket</h2>
+        <h2 className="popup-title">🛍️ Your Game Basket</h2>
         {basket.length > 0 && (
           <button className="clear-all" onClick={handleClearBasket}>
-            Clear All Games ✖
+            Clear All ✖
           </button>
         )}
       </div>
 
       {basket.length === 0 ? (
-        <div className="popup-empty">🕹️ Basket is Empty</div>
+        <div className="popup-empty">🎮 Your basket is empty</div>
       ) : (
         <>
           <div className="popup-list">
@@ -124,12 +131,18 @@ const Basket = () => {
                       ? (item.price * (1 - item.discount / 100)).toFixed(2)
                       : item.price.toFixed(2)}
                   </p>
-                  <div style={{ display: "flex", gap: "10px", marginTop: "5px" }}>
+                  <div className="popup-buttons-row">
                     <button
                       className="popup-go-detail"
                       onClick={() => goToDetail(item.id)}
                     >
-                      Go To Detail
+                      Details
+                    </button>
+                    <button
+                      className="popup-buy"
+                      onClick={() => handleBuyNow(item)}
+                    >
+                      Buy Now 💳
                     </button>
                     <button
                       className="popup-remove"
@@ -143,7 +156,6 @@ const Basket = () => {
             ))}
           </div>
 
-          {/* Promo Code Section */}
           <div className="promo-container">
             <input
               type="text"
